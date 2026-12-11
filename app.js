@@ -66,17 +66,17 @@ function switchAuthTab(tab) {
   const loginForm = document.getElementById('loginForm');
 
   if (tab === 'login') {
-    tabLogin.classList.add('active');
-    tabRegister.classList.remove('active');
-    loginForm.classList.remove('hidden');
-    registerForm.classList.add('hidden');
+    tabLogin?.classList.add('active');
+    tabRegister?.classList.remove('active');
+    loginForm?.classList.remove('hidden');
+    registerForm?.classList.add('hidden');
   } else {
-    tabRegister.classList.add('active');
-    tabLogin.classList.remove('active');
-    registerForm.classList.remove('hidden');
-    loginForm.classList.add('hidden');
-  }
+    tabRegister?.classList.add('active');
+    tabLogin?.classList.remove('active');
+    registerForm?.classList.remove('hidden');
+    loginForm?.classList.add('hidden');
 }
+  }
 
 async function handleRegister(e) {
   e.preventDefault();
