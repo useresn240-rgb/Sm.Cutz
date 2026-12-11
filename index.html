@@ -69,13 +69,13 @@
       100% { transform: scale(1.05); opacity: 1; }
     }
 
-    /* Deutliche Scroll-Stapel-Animation */
+    /* Scroll-Stapel-Animation */
     .reveal-item {
       opacity: 0;
-      transform: translateY(45px) scale(0.95);
+      transform: translateY(42px) scale(0.96);
       transition:
-        opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: opacity, transform;
     }
     .reveal-item.is-visible {
@@ -83,7 +83,451 @@
       transform: translateY(0) scale(1);
     }
     .price-card.reveal-item:nth-child(2) {
-      transition-delay: 0.12s;
+      transition-delay: 0.1s;
+    }
+
+    /* Gold-Shimmer */
+    .hero-card,
+    .loyalty-card,
+    .tiktok-showcase,
+    .rating-card,
+    .slots-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::after,
+    .loyalty-card::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -120%;
+      width: 65%;
+      height: 180%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(240, 212, 134, 0.09) 48%,
+        transparent 100%
+      );
+      transform: skewX(-18deg);
+      animation: smGoldSweep 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes smGoldSweep {
+      0%, 72% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    /* Freie Termine & Trimly Check */
+    .slots-card {
+      background: linear-gradient(160deg, #10141e 0%, #090b10 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6);
+    }
+    .slots-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .slot-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #f5f7fa;
+      background: rgba(218, 182, 92, 0.12);
+      border: 1px solid rgba(218, 182, 92, 0.35);
+    }
+    .slot-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #34d399;
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+    }
+    .slots-empty {
+      font-size: 0.82rem;
+      color: #9aa4b2;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+    .trimly-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .trimly-cta-hint {
+      font-size: 0.76rem;
+      color: #9aa4b2;
+    }
+    .trimly-book-btn {
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #07080b;
+      background: linear-gradient(135deg, #f0d486, #dab65c);
+      padding: 9px 15px;
+      border-radius: 12px;
+      white-space: nowrap;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .trimly-book-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    /* Cut Bewertung Box + Öffentlicher Feed */
+    .rating-card {
+      background: linear-gradient(160deg, #10141e 0%, #090b10 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6);
+    }
+    .rating-stars-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .star-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      width: 48px;
+      height: 48px;
+      font-size: 1.4rem;
+      color: #5c6573;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .star-btn:hover {
+      transform: translateY(-2px) scale(1.06);
+      border-color: rgba(218, 182, 92, 0.45);
+    }
+    .star-btn.active {
+      color: #f0d486;
+      background: rgba(218, 182, 92, 0.16);
+      border-color: rgba(218, 182, 92, 0.65);
+      box-shadow: 0 8px 20px rgba(218, 182, 92, 0.2);
+    }
+    .rating-tags-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .rating-tag-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #cbd5e1;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .rating-tag-btn.selected {
+      background: rgba(218, 182, 92, 0.18);
+      border-color: rgba(218, 182, 92, 0.6);
+      color: #f0d486;
+    }
+    .rating-inputs-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .rating-input {
+      width: 100%;
+      box-sizing: border-box;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: #f5f7fa;
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+    }
+    .rating-input:focus {
+      border-color: rgba(218, 182, 92, 0.55);
+    }
+    .rating-status-msg {
+      font-size: 0.8rem;
+      color: #9aa4b2;
+      text-align: center;
+      min-height: 16px;
+    }
+
+    /* Öffentliche Bewertungs-Liste */
+    .reviews-summary-pill {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #f0d486;
+      background: rgba(218, 182, 92, 0.12);
+      border: 1px solid rgba(218, 182, 92, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .public-reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .review-item-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .review-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .review-author {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #f5f7fa;
+    }
+    .review-stars {
+      font-size: 0.82rem;
+      color: #f0d486;
+      letter-spacing: 1px;
+    }
+    .review-tags-mini {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .review-tag-chip {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #dab65c;
+      background: rgba(218, 182, 92, 0.1);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .review-comment-text {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    /* Admin Unterbereiche */
+    .admin-sub-block {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .admin-sub-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #f0d486;
+      margin: 0;
+    }
+    .admin-slot-form {
+      display: flex;
+      gap: 8px;
+    }
+    .admin-slot-form input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: #f5f7fa;
+      font-family: inherit;
+      font-size: 0.82rem;
+    }
+    .admin-mini-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.8rem;
+      color: #e2e8f0;
+    }
+    .admin-del-btn {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* TikTok Account Vorschau */
+    .tiktok-showcase {
+      background: linear-gradient(160deg, #10141e 0%, #090b10 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6);
+    }
+    .tiktok-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .tiktok-handle-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .tiktok-avatar-ring {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #07080b;
+      background: linear-gradient(135deg, #f0d486, #dab65c);
+      box-shadow: 0 0 0 2px rgba(218, 182, 92, 0.25);
+    }
+    .tiktok-handle-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #f5f7fa;
+      line-height: 1.15;
+    }
+    .tiktok-handle-sub {
+      font-size: 0.74rem;
+      color: #9aa4b2;
+    }
+    .tiktok-open-link {
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #f0d486;
+      background: rgba(218, 182, 92, 0.12);
+      border: 1px solid rgba(218, 182, 92, 0.35);
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: transform 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+    .tiktok-open-link:hover {
+      background: rgba(218, 182, 92, 0.2);
+      transform: translateY(-1px);
+    }
+    .tiktok-reels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .tiktok-reel-tile {
+      position: relative;
+      aspect-ratio: 9 / 14;
+      border-radius: 14px;
+      padding: 10px;
+      text-decoration: none;
+      color: #f5f7fa;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background:
+        radial-gradient(circle at 50% 25%, rgba(218, 182, 92, 0.18), transparent 65%),
+        linear-gradient(180deg, #131824 0%, #080a0f 100%);
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    }
+    .tiktok-reel-tile:hover {
+      transform: translateY(-4px) scale(1.02);
+      border-color: rgba(218, 182, 92, 0.45);
+    }
+    .tiktok-reel-badge {
+      align-self: flex-start;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #dab65c;
+      background: rgba(8, 10, 15, 0.75);
+      border: 1px solid rgba(218, 182, 92, 0.28);
+      padding: 3px 7px;
+      border-radius: 999px;
+    }
+    .tiktok-play-circle {
+      align-self: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: #07080b;
+      background: rgba(240, 212, 134, 0.92);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+      transition: transform 0.25s ease;
+    }
+    .tiktok-reel-tile:hover .tiktok-play-circle {
+      transform: scale(1.12);
+    }
+    .tiktok-reel-caption {
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #f5f7fa;
+    }
+
+    /* Stempel-Pop & Tactile Button */
+    .stamp-slot.filled,
+    .stamp-slot.free-slot.unlocked {
+      animation: smStampPop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes smStampPop {
+      0% { transform: scale(0.82); }
+      65% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .btn:active,
+    .promo-code-box:active,
+    .code-badge:active,
+    .star-btn:active,
+    .rating-tag-btn:active {
+      transform: scale(0.97);
     }
   </style>
 </head>
@@ -129,6 +573,22 @@
       <div class="hero-stats">
         <div class="stat-pill">⚡ Schnelle Termine</div>
         <div class="stat-pill">📲 Digitale Stempelkarte</div>
+      </div>
+    </section>
+
+    <!-- Freie Termine & Trimly Check -->
+    <section class="section">
+      <div class="section-header">
+        <h3>📅 Freie Termine</h3>
+        <span class="section-sub">Vorab prüfen</span>
+      </div>
+      <div class="slots-card">
+        <p class="form-hint" style="margin: 0;">Check hier kurz, wann noch Plätze frei sind, bevor du Trimly öffnest:</p>
+        <div class="slots-list" id="publicSlotsList"></div>
+        <div class="trimly-cta-row">
+          <span class="trimly-cta-hint">Trimly Code: <strong style="color:#f0d486;">V7I-AT0</strong></span>
+          <a href="https://trimly.de" target="_blank" rel="noopener" class="trimly-book-btn">Auf Trimly buchen ↗</a>
+        </div>
       </div>
     </section>
 
@@ -223,6 +683,82 @@
       </div>
     </section>
 
+    <!-- Cut Bewertung + Öffentliche Bewertungen -->
+    <section class="section">
+      <div class="section-header">
+        <h3>⭐ Cut Bewertungen</h3>
+        <span class="reviews-summary-pill" id="reviewsAverageBadge">5.0 ★</span>
+      </div>
+      <div class="rating-card" id="cutRatingCard">
+        <p class="form-hint" style="margin: 0;">Wie clean war dein Cut? Deine Bewertung hilft neuen Kunden:</p>
+        <div class="rating-stars-row" role="group" aria-label="Bewertung mit Sternen">
+          <button type="button" class="star-btn" data-rating="1" aria-label="1 Stern">★</button>
+          <button type="button" class="star-btn" data-rating="2" aria-label="2 Sterne">★</button>
+          <button type="button" class="star-btn" data-rating="3" aria-label="3 Sterne">★</button>
+          <button type="button" class="star-btn" data-rating="4" aria-label="4 Sterne">★</button>
+          <button type="button" class="star-btn" data-rating="5" aria-label="5 Sterne">★</button>
+        </div>
+
+        <div class="rating-tags-grid" id="ratingTagsGrid">
+          <button type="button" class="rating-tag-btn" data-tag="Clean Fade">✨ Clean Fade</button>
+          <button type="button" class="rating-tag-btn" data-tag="Sharp Lines">📐 Sharp Lines</button>
+          <button type="button" class="rating-tag-btn" data-tag="Pünktlich">⚡ Pünktlich</button>
+          <button type="button" class="rating-tag-btn" data-tag="Top Vibe">🔥 Top Vibe</button>
+        </div>
+
+        <div class="rating-inputs-col">
+          <input type="text" id="ratingAuthorInput" class="rating-input" placeholder="Dein Vorname (z. B. Lukas)" maxlength="25">
+          <input type="text" id="ratingCommentInput" class="rating-input" placeholder="Kurzer Kommentar (optional, z. B. Bester Fade!)" maxlength="120">
+        </div>
+
+        <button type="button" class="btn btn-primary" id="submitRatingBtn">Bewertung veröffentlichen</button>
+        <div class="rating-status-msg" id="ratingStatusMsg"></div>
+
+        <!-- Öffentliche Bewertungsliste für neue Kunden -->
+        <div class="public-reviews-list" id="publicReviewsList"></div>
+      </div>
+    </section>
+
+    <!-- TikTok Account Vorschau -->
+    <section class="section">
+      <div class="section-header">
+        <h3>🎬 TikTok Portfolio</h3>
+        <span class="section-sub">Cuts & Clips</span>
+      </div>
+      <div class="tiktok-showcase">
+        <div class="tiktok-top-row">
+          <div class="tiktok-handle-box">
+            <div class="tiktok-avatar-ring">SM</div>
+            <div>
+              <div class="tiktok-handle-title">@sm.cutzz45</div>
+              <div class="tiktok-handle-sub">Clean Fades, Transformations & Clips</div>
+            </div>
+          </div>
+          <a href="https://www.tiktok.com/@sm.cutzz45" target="_blank" rel="noopener" class="tiktok-open-link">
+            Profil öffnen ↗
+          </a>
+        </div>
+
+        <div class="tiktok-reels-grid">
+          <a href="https://www.tiktok.com/@sm.cutzz45" target="_blank" rel="noopener" class="tiktok-reel-tile">
+            <span class="tiktok-reel-badge">Clip 01</span>
+            <span class="tiktok-play-circle">▶</span>
+            <span class="tiktok-reel-caption">Fresh Fades & Übergänge</span>
+          </a>
+          <a href="https://www.tiktok.com/@sm.cutzz45" target="_blank" rel="noopener" class="tiktok-reel-tile">
+            <span class="tiktok-reel-badge">Clip 02</span>
+            <span class="tiktok-play-circle">▶</span>
+            <span class="tiktok-reel-caption">Sharp Lines & Finish</span>
+          </a>
+          <a href="https://www.tiktok.com/@sm.cutzz45" target="_blank" rel="noopener" class="tiktok-reel-tile">
+            <span class="tiktok-reel-badge">Clip 03</span>
+            <span class="tiktok-play-circle">▶</span>
+            <span class="tiktok-reel-caption">Vorher / Nachher Cuts</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- Trimly Empfehlungscode -->
     <section class="section">
       <div class="promo-card">
@@ -273,6 +809,22 @@
 
         <input type="text" id="adminSearchInput" class="admin-search" placeholder="🔍 Kunde nach Name oder Code suchen...">
         <div id="adminCustomersList" class="admin-list"></div>
+
+        <!-- Admin: Freie Termine verwalten -->
+        <div class="admin-sub-block">
+          <h4 class="admin-sub-title">📅 Freie Termine verwalten</h4>
+          <div class="admin-slot-form">
+            <input type="text" id="adminNewSlotInput" placeholder="z. B. Sa, 13.12. – 15:00 & 17:30">
+            <button type="button" class="btn btn-primary" id="adminAddSlotBtn" style="width:auto;padding:9px 14px;">+ Hinzufügen</button>
+          </div>
+          <div id="adminSlotsList" style="display:flex;flex-direction:column;gap:6px;"></div>
+        </div>
+
+        <!-- Admin: Bewertungen moderieren & löschen -->
+        <div class="admin-sub-block">
+          <h4 class="admin-sub-title">⭐ Bewertungen verwalten</h4>
+          <div id="adminReviewsList" style="display:flex;flex-direction:column;gap:6px;"></div>
+        </div>
       </div>
     </section>
 
@@ -300,7 +852,7 @@
   <script>
     (function () {
       const targets = document.querySelectorAll(
-        '.hero-card, .section-header, .price-card, .auth-card, .loyalty-card, .promo-card, .footer'
+        '.hero-card, .section-header, .price-card, .slots-card, .auth-card, .loyalty-card, .rating-card, .tiktok-showcase, .promo-card, .footer'
       );
 
       targets.forEach((el) => el.classList.add('reveal-item'));
@@ -319,8 +871,337 @@
       window.addEventListener('scroll', checkReveal, { passive: true });
       window.addEventListener('resize', checkReveal, { passive: true });
 
-      // Erst nach dem Splash-Intro die oberen Elemente gestaffelt einblenden
       setTimeout(checkReveal, 1300);
+    })();
+  </script>
+  <script>
+    (function () {
+      // Versucht bestehende Supabase-Instanz aus app.js mitzunutzen, sonst LocalStorage-Fallback
+      const sb = window.supabaseClient || window._supabase || window.client || null;
+
+      const STORAGE_REVIEWS = 'smcutz_public_reviews_v1';
+      const STORAGE_SLOTS = 'smcutz_open_slots_v1';
+
+      const defaultReviews = [
+        {
+          id: 'seed-1',
+          customer_name: 'Lukas',
+          rating: 5,
+          tags: ['Clean Fade', 'Sharp Lines'],
+          comment: 'Übergang sitzt brutal sauber, kommeSafe wieder!'
+        },
+        {
+          id: 'seed-2',
+          customer_name: 'Amir',
+          rating: 5,
+          tags: ['Pünktlich', 'Top Vibe'],
+          comment: 'Kein langes Warten und Konturen auf den Punkt.'
+        }
+      ];
+
+      const defaultSlots = [
+        { id: 'slot-1', slot_label: 'Fr – 16:30 & 18:00 frei' },
+        { id: 'slot-2', slot_label: 'Sa – 13:00 & 15:30 frei' }
+      ];
+
+      let reviews = [];
+      let slots = [];
+      let selectedRating = 0;
+      const selectedTags = new Set();
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      async function loadData() {
+        // 1. Reviews laden
+        let loadedFromDb = false;
+        if (sb && typeof sb.from === 'function') {
+          try {
+            const { data, error } = await sb
+              .from('reviews')
+              .select('*')
+              .order('created_at', { ascending: false });
+            if (!error && Array.isArray(data)) {
+              reviews = data;
+              loadedFromDb = true;
+            }
+          } catch (e) {}
+        }
+        if (!loadedFromDb) {
+          try {
+            const raw = localStorage.getItem(STORAGE_REVIEWS);
+            reviews = raw ? JSON.parse(raw) : defaultReviews.slice();
+          } catch (e) {
+            reviews = defaultReviews.slice();
+          }
+        }
+
+        // 2. Freie Termine laden
+        let slotsFromDb = false;
+        if (sb && typeof sb.from === 'function') {
+          try {
+            const { data, error } = await sb
+              .from('slots')
+              .select('*')
+              .order('created_at', { ascending: true });
+            if (!error && Array.isArray(data)) {
+              slots = data;
+              slotsFromDb = true;
+            }
+          } catch (e) {}
+        }
+        if (!slotsFromDb) {
+          try {
+            const raw = localStorage.getItem(STORAGE_SLOTS);
+            slots = raw ? JSON.parse(raw) : defaultSlots.slice();
+          } catch (e) {
+            slots = defaultSlots.slice();
+          }
+        }
+
+        renderAll();
+      }
+
+      function saveLocalFallback() {
+        try {
+          localStorage.setItem(STORAGE_REVIEWS, JSON.stringify(reviews));
+          localStorage.setItem(STORAGE_SLOTS, JSON.stringify(slots));
+        } catch (e) {}
+      }
+
+      function renderAll() {
+        renderPublicSlots();
+        renderAdminSlots();
+        renderPublicReviews();
+        renderAdminReviews();
+      }
+
+      function renderPublicSlots() {
+        const box = document.getElementById('publicSlotsList');
+        if (!box) return;
+        if (!slots.length) {
+          box.innerHTML = '<div class="slots-empty">Aktuell sind alle Tage ausgebucht – neue Termine folgen bald.</div>';
+          return;
+        }
+        box.innerHTML = slots
+          .map(
+            (s) =>
+              `<span class="slot-pill"><span class="slot-pill-dot"></span>${esc(s.slot_label)}</span>`
+          )
+          .join('');
+      }
+
+      function renderAdminSlots() {
+        const list = document.getElementById('adminSlotsList');
+        if (!list) return;
+        if (!slots.length) {
+          list.innerHTML = '<div style="font-size:0.78rem;color:#9aa4b2;">Keine freien Termine eingetragen.</div>';
+          return;
+        }
+        list.innerHTML = slots
+          .map(
+            (s) => `
+            <div class="admin-mini-row">
+              <span>📅 ${esc(s.slot_label)}</span>
+              <button type="button" class="admin-del-btn" data-del-slot="${esc(s.id)}">Löschen 🗑️</button>
+            </div>`
+          )
+          .join('');
+
+        list.querySelectorAll('[data-del-slot]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = btn.getAttribute('data-del-slot');
+            if (sb && typeof sb.from === 'function') {
+              try { await sb.from('slots').delete().eq('id', id); } catch (e) {}
+            }
+            slots = slots.filter((item) => String(item.id) !== String(id));
+            saveLocalFallback();
+            renderAll();
+          });
+        });
+      }
+
+      function renderPublicReviews() {
+        const list = document.getElementById('publicReviewsList');
+        const avgBadge = document.getElementById('reviewsAverageBadge');
+        if (!list) return;
+
+        if (avgBadge) {
+          if (reviews.length) {
+            const sum = reviews.reduce((acc, r) => acc + Number(r.rating || 5), 0);
+            const avg = (sum / reviews.length).toFixed(1);
+            avgBadge.textContent = `${avg} ★ (${reviews.length})`;
+          } else {
+            avgBadge.textContent = 'Neu ★';
+          }
+        }
+
+        if (!reviews.length) {
+          list.innerHTML = '<div style="font-size:0.8rem;color:#9aa4b2;text-align:center;">Noch keine Bewertungen – sei der Erste!</div>';
+          return;
+        }
+
+        list.innerHTML = reviews
+          .map((r) => {
+            const stars = '★'.repeat(Math.max(1, Math.min(5, Number(r.rating) || 5)));
+            const tagsHtml = Array.isArray(r.tags) && r.tags.length
+              ? `<div class="review-tags-mini">${r.tags.map((t) => `<span class="review-tag-chip">${esc(t)}</span>`).join('')}</div>`
+              : '';
+            const commentHtml = r.comment
+              ? `<p class="review-comment-text">${esc(r.comment)}</p>`
+              : '';
+            return `
+              <div class="review-item-card">
+                <div class="review-item-top">
+                  <span class="review-author">${esc(r.customer_name || 'Kunde')}</span>
+                  <span class="review-stars">${stars}</span>
+                </div>
+                ${tagsHtml}
+                ${commentHtml}
+              </div>`;
+          })
+          .join('');
+      }
+
+      function renderAdminReviews() {
+        const list = document.getElementById('adminReviewsList');
+        if (!list) return;
+        if (!reviews.length) {
+          list.innerHTML = '<div style="font-size:0.78rem;color:#9aa4b2;">Keine Bewertungen vorhanden.</div>';
+          return;
+        }
+        list.innerHTML = reviews
+          .map(
+            (r) => `
+            <div class="admin-mini-row">
+              <div>
+                <strong>${esc(r.customer_name || 'Kunde')}</strong> (${Number(r.rating)}★)
+                ${r.comment ? `<div style="color:#9aa4b2;font-size:0.75rem;">„${esc(r.comment)}“</div>` : ''}
+              </div>
+              <button type="button" class="admin-del-btn" data-del-review="${esc(r.id)}">Löschen 🗑️</button>
+            </div>`
+          )
+          .join('');
+
+        list.querySelectorAll('[data-del-review]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = btn.getAttribute('data-del-review');
+            if (sb && typeof sb.from === 'function') {
+              try { await sb.from('reviews').delete().eq('id', id); } catch (e) {}
+            }
+            reviews = reviews.filter((item) => String(item.id) !== String(id));
+            saveLocalFallback();
+            renderAll();
+          });
+        });
+      }
+
+      // Sterne & Tags UI
+      const starBtns = document.querySelectorAll('.star-btn');
+      const tagBtns = document.querySelectorAll('.rating-tag-btn');
+      const submitBtn = document.getElementById('submitRatingBtn');
+      const statusMsg = document.getElementById('ratingStatusMsg');
+
+      starBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedRating = Number(btn.dataset.rating);
+          starBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.rating) <= selectedRating));
+          if (statusMsg) statusMsg.textContent = `${selectedRating} von 5 Sternen ausgewählt`;
+        });
+      });
+
+      tagBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tag = btn.dataset.tag;
+          if (selectedTags.has(tag)) {
+            selectedTags.delete(tag);
+            btn.classList.remove('selected');
+          } else {
+            selectedTags.add(tag);
+            btn.classList.add('selected');
+          }
+        });
+      });
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', async () => {
+          if (!selectedRating) {
+            if (statusMsg) statusMsg.textContent = 'Bitte wähle erst 1 bis 5 Sterne aus.';
+            return;
+          }
+          const authorInput = document.getElementById('ratingAuthorInput');
+          const commentInput = document.getElementById('ratingCommentInput');
+          const loggedName = document.getElementById('customerNameDisplay')?.textContent;
+          const rawName = (authorInput?.value || '').trim();
+          const customerName = rawName || (loggedName && loggedName !== 'Kunde' ? loggedName : 'Kunde');
+          const comment = (commentInput?.value || '').trim();
+
+          const newItem = {
+            id: 'rev-' + Date.now(),
+            customer_name: customerName,
+            rating: selectedRating,
+            tags: Array.from(selectedTags),
+            comment: comment
+          };
+
+          if (sb && typeof sb.from === 'function') {
+            try {
+              const { data, error } = await sb
+                .from('reviews')
+                .insert([{
+                  customer_name: newItem.customer_name,
+                  rating: newItem.rating,
+                  tags: newItem.tags,
+                  comment: newItem.comment
+                }])
+                .select()
+                .single();
+              if (!error && data) newItem.id = data.id;
+            } catch (e) {}
+          }
+
+          reviews.unshift(newItem);
+          saveLocalFallback();
+          renderAll();
+
+          if (commentInput) commentInput.value = '';
+          if (statusMsg) statusMsg.textContent = 'Danke! Deine Bewertung ist jetzt live ⭐';
+        });
+      }
+
+      // Admin: Neuen freien Termin hinzufügen
+      const addSlotBtn = document.getElementById('adminAddSlotBtn');
+      const newSlotInput = document.getElementById('adminNewSlotInput');
+      if (addSlotBtn && newSlotInput) {
+        addSlotBtn.addEventListener('click', async () => {
+          const val = newSlotInput.value.trim();
+          if (!val) return;
+          const newSlot = { id: 'slot-' + Date.now(), slot_label: val };
+
+          if (sb && typeof sb.from === 'function') {
+            try {
+              const { data, error } = await sb
+                .from('slots')
+                .insert([{ slot_label: val }])
+                .select()
+                .single();
+              if (!error && data) newSlot.id = data.id;
+            } catch (e) {}
+          }
+
+          slots.push(newSlot);
+          saveLocalFallback();
+          newSlotInput.value = '';
+          renderAll();
+        });
+      }
+
+      loadData();
     })();
   </script>
 </body>
