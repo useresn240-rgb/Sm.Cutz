@@ -12,6 +12,15 @@
 </head>
 <body>
 
+  <!-- Splash Intro Animation -->
+  <div id="splashScreen" class="splash-screen" aria-hidden="true">
+    <div class="splash-logo-wrap">
+      <span class="splash-tag">✂️ STUDIO</span>
+      <div class="splash-logo">Sm<span>.</span>Cutz</div>
+      <div class="splash-line"></div>
+    </div>
+  </div>
+
   <!-- Toast Benachrichtigung -->
   <div id="toast" class="toast hidden"></div>
 
@@ -197,13 +206,19 @@
   </footer>
 
   <script src="app.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const splash = document.getElementById('splashScreen');
+      if (!splash) return;
+
+      setTimeout(() => {
+        splash.classList.add('splash-zoom-out');
+      }, 650);
+
+      setTimeout(() => {
+        splash.remove();
+      }, 1150);
+    });
+  </script>
 </body>
-<!-- Splash Intro Animation -->
-  <div id="splashScreen" class="splash-screen" aria-hidden="true">
-    <div class="splash-logo-wrap">
-      <span class="splash-tag">✂️ STUDIO</span>
-      <div class="splash-logo">Sm<span>.</span>Cutz</div>
-      <div class="splash-line"></div>
-    </div>
-  </div>
 </html>
