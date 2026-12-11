@@ -69,13 +69,13 @@
       100% { transform: scale(1.05); opacity: 1; }
     }
 
-    /* Scroll Reveal Animation */
+    /* Deutliche Scroll-Stapel-Animation */
     .reveal-item {
       opacity: 0;
-      transform: translateY(26px) scale(0.985);
+      transform: translateY(45px) scale(0.95);
       transition:
-        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: opacity, transform;
     }
     .reveal-item.is-visible {
@@ -83,14 +83,7 @@
       transform: translateY(0) scale(1);
     }
     .price-card.reveal-item:nth-child(2) {
-      transition-delay: 0.1s;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .reveal-item {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
+      transition-delay: 0.12s;
     }
   </style>
 </head>
@@ -312,39 +305,22 @@
 
       targets.forEach((el) => el.classList.add('reveal-item'));
 
-      const vh = window.innerHeight || document.documentElement.clientHeight;
-      targets.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < vh * 0.92) {
-          el.classList.add('is-visible');
-        }
-      });
-
-      if (!('IntersectionObserver' in window)) {
-        targets.forEach((el) => el.classList.add('is-visible'));
-        return;
+      function checkReveal() {
+        const triggerBottom = window.innerHeight * 0.92;
+        targets.forEach((el) => {
+          if (el.classList.contains('is-visible')) return;
+          const top = el.getBoundingClientRect().top;
+          if (top < triggerBottom) {
+            el.classList.add('is-visible');
+          }
+        });
       }
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        {
-          threshold: 0.12,
-          rootMargin: '0px 0px -30px 0px'
-        }
-      );
+      window.addEventListener('scroll', checkReveal, { passive: true });
+      window.addEventListener('resize', checkReveal, { passive: true });
 
-      targets.forEach((el) => {
-        if (!el.classList.contains('is-visible')) {
-          observer.observe(el);
-        }
-      });
+      // Erst nach dem Splash-Intro die oberen Elemente gestaffelt einblenden
+      setTimeout(checkReveal, 1300);
     })();
   </script>
 </body>
