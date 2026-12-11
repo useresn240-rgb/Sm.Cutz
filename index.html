@@ -389,7 +389,7 @@
       white-space: nowrap;
     }
 
-    /* TikTok Account Vorschau */
+    /* TikTok Video Portfolio (3 echte Clips) */
     .tiktok-showcase {
       background: linear-gradient(160deg, #10141e 0%, #090b10 100%);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -450,66 +450,55 @@
       background: rgba(218, 182, 92, 0.2);
       transform: translateY(-1px);
     }
-    .tiktok-reels-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+    .tiktok-videos-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
     }
-    .tiktok-reel-tile {
-      position: relative;
-      aspect-ratio: 9 / 14;
-      border-radius: 14px;
-      padding: 10px;
-      text-decoration: none;
-      color: #f5f7fa;
+    .tiktok-videos-track::-webkit-scrollbar {
+      height: 5px;
+    }
+    .tiktok-videos-track::-webkit-scrollbar-thumb {
+      background: rgba(218, 182, 92, 0.35);
+      border-radius: 999px;
+    }
+    .tiktok-video-card {
+      flex: 0 0 230px;
+      scroll-snap-align: start;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #07080b;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background:
-        radial-gradient(circle at 50% 25%, rgba(218, 182, 92, 0.18), transparent 65%),
-        linear-gradient(180deg, #131824 0%, #080a0f 100%);
-      overflow: hidden;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+      transition: border-color 0.25s ease, transform 0.25s ease;
     }
-    .tiktok-reel-tile:hover {
-      transform: translateY(-4px) scale(1.02);
-      border-color: rgba(218, 182, 92, 0.45);
+    .tiktok-video-card:hover {
+      border-color: rgba(218, 182, 92, 0.5);
+      transform: translateY(-2px);
     }
-    .tiktok-reel-badge {
-      align-self: flex-start;
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #dab65c;
-      background: rgba(8, 10, 15, 0.75);
-      border: 1px solid rgba(218, 182, 92, 0.28);
-      padding: 3px 7px;
-      border-radius: 999px;
+    .tiktok-video-frame {
+      width: 100%;
+      height: 390px;
+      border: 0;
+      display: block;
+      background: #07080b;
     }
-    .tiktok-play-circle {
-      align-self: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
+    .tiktok-video-footer {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      color: #07080b;
-      background: rgba(240, 212, 134, 0.92);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
-      transition: transform 0.25s ease;
-    }
-    .tiktok-reel-tile:hover .tiktok-play-circle {
-      transform: scale(1.12);
-    }
-    .tiktok-reel-caption {
+      justify-content: space-between;
+      padding: 8px 11px;
+      background: rgba(255, 255, 255, 0.03);
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
       font-size: 0.72rem;
       font-weight: 700;
-      line-height: 1.25;
-      color: #f5f7fa;
+      color: #dab65c;
+      text-decoration: none;
     }
 
     /* Stempel-Pop & Tactile Button */
@@ -719,11 +708,11 @@
       </div>
     </section>
 
-    <!-- TikTok Account Vorschau -->
+    <!-- TikTok Portfolio mit deinen 3 echten Videos -->
     <section class="section">
       <div class="section-header">
         <h3>🎬 TikTok Portfolio</h3>
-        <span class="section-sub">Cuts & Clips</span>
+        <span class="section-sub">Wischen für mehr →</span>
       </div>
       <div class="tiktok-showcase">
         <div class="tiktok-top-row">
@@ -731,7 +720,7 @@
             <div class="tiktok-avatar-ring">SM</div>
             <div>
               <div class="tiktok-handle-title">@sm.cutzz45</div>
-              <div class="tiktok-handle-sub">Clean Fades, Transformations & Clips</div>
+              <div class="tiktok-handle-sub">Echte Cuts & Fades direkt ansehen</div>
             </div>
           </div>
           <a href="https://www.tiktok.com/@sm.cutzz45" target="_blank" rel="noopener" class="tiktok-open-link">
@@ -739,22 +728,54 @@
           </a>
         </div>
 
-        <div class="tiktok-reels-grid">
-          <a href="https://www.tiktok.com/@sm.cutzz45" target="_blank" rel="noopener" class="tiktok-reel-tile">
-            <span class="tiktok-reel-badge">Clip 01</span>
-            <span class="tiktok-play-circle">▶</span>
-            <span class="tiktok-reel-caption">Fresh Fades & Übergänge</span>
-          </a>
-          <a href="https://www.tiktok.com/@sm.cutzz45" target="_blank" rel="noopener" class="tiktok-reel-tile">
-            <span class="tiktok-reel-badge">Clip 02</span>
-            <span class="tiktok-play-circle">▶</span>
-            <span class="tiktok-reel-caption">Sharp Lines & Finish</span>
-          </a>
-          <a href="https://www.tiktok.com/@sm.cutzz45" target="_blank" rel="noopener" class="tiktok-reel-tile">
-            <span class="tiktok-reel-badge">Clip 03</span>
-            <span class="tiktok-play-circle">▶</span>
-            <span class="tiktok-reel-caption">Vorher / Nachher Cuts</span>
-          </a>
+        <div class="tiktok-videos-track">
+          <!-- Clip 1 -->
+          <div class="tiktok-video-card">
+            <iframe
+              class="tiktok-video-frame"
+              src="https://www.tiktok.com/player/v1/7718124864002854177?music_info=0&description=0&rel=0"
+              title="Sm.Cutz TikTok Clip 1"
+              loading="lazy"
+              allow="fullscreen"
+              allowfullscreen>
+            </iframe>
+            <a href="https://www.tiktok.com/@sm.cutzz45/video/7718124864002854177" target="_blank" rel="noopener" class="tiktok-video-footer">
+              <span>Clip 01 • @sm.cutzz45</span>
+              <span>Auf TikTok ↗</span>
+            </a>
+          </div>
+
+          <!-- Clip 2 -->
+          <div class="tiktok-video-card">
+            <iframe
+              class="tiktok-video-frame"
+              src="https://www.tiktok.com/player/v1/7718045977017437473?music_info=0&description=0&rel=0"
+              title="Sm.Cutz TikTok Clip 2"
+              loading="lazy"
+              allow="fullscreen"
+              allowfullscreen>
+            </iframe>
+            <a href="https://www.tiktok.com/@sm.cutzz45/video/7718045977017437473" target="_blank" rel="noopener" class="tiktok-video-footer">
+              <span>Clip 02 • @sm.cutzz45</span>
+              <span>Auf TikTok ↗</span>
+            </a>
+          </div>
+
+          <!-- Clip 3 -->
+          <div class="tiktok-video-card">
+            <iframe
+              class="tiktok-video-frame"
+              src="https://www.tiktok.com/player/v1/7717691054752861479?music_info=0&description=0&rel=0"
+              title="Sm.Cutz TikTok Clip 3"
+              loading="lazy"
+              allow="fullscreen"
+              allowfullscreen>
+            </iframe>
+            <a href="https://www.tiktok.com/@sm.cutzz45/video/7717691054752861479" target="_blank" rel="noopener" class="tiktok-video-footer">
+              <span>Clip 03 • @sm.cutzz45</span>
+              <span>Auf TikTok ↗</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -876,7 +897,6 @@
   </script>
   <script>
     (function () {
-      // Versucht bestehende Supabase-Instanz aus app.js mitzunutzen, sonst LocalStorage-Fallback
       const sb = window.supabaseClient || window._supabase || window.client || null;
 
       const STORAGE_REVIEWS = 'smcutz_public_reviews_v1';
@@ -888,7 +908,7 @@
           customer_name: 'Lukas',
           rating: 5,
           tags: ['Clean Fade', 'Sharp Lines'],
-          comment: 'Übergang sitzt brutal sauber, kommeSafe wieder!'
+          comment: 'Übergang sitzt brutal sauber, komme safe wieder!'
         },
         {
           id: 'seed-2',
@@ -918,7 +938,6 @@
       }
 
       async function loadData() {
-        // 1. Reviews laden
         let loadedFromDb = false;
         if (sb && typeof sb.from === 'function') {
           try {
@@ -941,7 +960,6 @@
           }
         }
 
-        // 2. Freie Termine laden
         let slotsFromDb = false;
         if (sb && typeof sb.from === 'function') {
           try {
@@ -1101,7 +1119,6 @@
         });
       }
 
-      // Sterne & Tags UI
       const starBtns = document.querySelectorAll('.star-btn');
       const tagBtns = document.querySelectorAll('.rating-tag-btn');
       const submitBtn = document.getElementById('submitRatingBtn');
@@ -1174,7 +1191,6 @@
         });
       }
 
-      // Admin: Neuen freien Termin hinzufügen
       const addSlotBtn = document.getElementById('adminAddSlotBtn');
       const newSlotInput = document.getElementById('adminNewSlotInput');
       if (addSlotBtn && newSlotInput) {
