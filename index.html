@@ -9,6 +9,66 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 45%, #141926 0%, #050608 78%);
+      opacity: 1;
+      transition: opacity 0.6s ease;
+    }
+    .splash-logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: smSplashIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .splash-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #dab65c;
+      border: 1px solid rgba(218, 182, 92, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(218, 182, 92, 0.1);
+    }
+    .splash-logo {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #f5f7fa;
+      text-shadow: 0 14px 40px rgba(0, 0, 0, 0.85);
+    }
+    .splash-logo span {
+      color: #f0d486;
+    }
+    .splash-line {
+      width: 64px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, #dab65c, transparent);
+    }
+    .splash-screen.splash-zoom-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .splash-screen.splash-zoom-out .splash-logo-wrap {
+      transform: scale(3.2);
+      opacity: 0;
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+    }
+    @keyframes smSplashIn {
+      0% { transform: scale(0.6); opacity: 0; }
+      100% { transform: scale(1.05); opacity: 1; }
+    }
+  </style>
 </head>
 <body>
 
@@ -207,18 +267,18 @@
 
   <script src="app.js"></script>
   <script>
-    window.addEventListener('DOMContentLoaded', () => {
+    (function () {
       const splash = document.getElementById('splashScreen');
       if (!splash) return;
 
       setTimeout(() => {
         splash.classList.add('splash-zoom-out');
-      }, 650);
+      }, 1100);
 
       setTimeout(() => {
         splash.remove();
-      }, 1150);
-    });
+      }, 1750);
+    })();
   </script>
 </body>
 </html>
