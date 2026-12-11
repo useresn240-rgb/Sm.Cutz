@@ -1,8 +1,8 @@
 // ==========================================
 // 1. HIER DEINE DATEN EINTRAGEN
 // ==========================================
-const SUPABASE_URL = 'DEINE_SUPABASE_PROJECT_URL';
-const SUPABASE_ANON_KEY = 'DEIN_SUPABASE_ANON_PUBLIC_KEY';
+const SUPABASE_URL = 'https://nbspgrjgxcrelhuqyytf.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_xWsMql6hP-6qaER78SEU2w_9HcFVR1C';
 const ADMIN_PASSWORD = 'meinGeheimesAdminPasswort123'; // <-- Ändere dieses Passwort!
 const SECRET_SCAN_TOKEN = 'smcutz_nfc_2026'; // Geheimwort für deinen NFC-Tag
 
