@@ -1,928 +1,17 @@
-<!DOCTYPE html>
-<html lang="de">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Sm.Cutz – Fresh Cuts & Treuekarte</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    .splash-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 99999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at 50% 45%, #141926 0%, #050608 78%);
-      opacity: 1;
-      transition: opacity 0.6s ease;
-    }
-    .splash-logo-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      animation: smSplashIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .splash-tag {
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #dab65c;
-      border: 1px solid rgba(218, 182, 92, 0.4);
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(218, 182, 92, 0.1);
-    }
-    .splash-logo {
-      font-size: 3rem;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      color: #f5f7fa;
-      text-shadow: 0 14px 40px rgba(0, 0, 0, 0.85);
-    }
-    .splash-logo span {
-      color: #f0d486;
-    }
-    .splash-line {
-      width: 64px;
-      height: 2px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, transparent, #dab65c, transparent);
-    }
-    .splash-screen.splash-zoom-out {
-      opacity: 0;
-      pointer-events: none;
-    }
-    .splash-screen.splash-zoom-out .splash-logo-wrap {
-      transform: scale(3.2);
-      opacity: 0;
-      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
-    }
-    @keyframes smSplashIn {
-      0% { transform: scale(0.6); opacity: 0; }
-      100% { transform: scale(1.05); opacity: 1; }
-    }
-
-    /* Scroll-Stapel-Animation */
-    .reveal-item {
-      opacity: 0;
-      transform: translateY(42px) scale(0.96);
-      transition:
-        opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: opacity, transform;
-    }
-    .reveal-item.is-visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-    .price-card.reveal-item:nth-child(2) {
-      transition-delay: 0.1s;
-    }
-
-    /* Gold-Shimmer */
-    .hero-card,
-    .loyalty-card,
-    .tiktok-showcase,
-    .rating-card,
-    .slots-card {
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-card::after,
-    .loyalty-card::after {
-      content: "";
-      position: absolute;
-      top: -40%;
-      left: -120%;
-      width: 65%;
-      height: 180%;
-      background: linear-gradient(
-        115deg,
-        transparent 0%,
-        rgba(240, 212, 134, 0.09) 48%,
-        transparent 100%
-      );
-      transform: skewX(-18deg);
-      animation: smGoldSweep 7s ease-in-out infinite;
-      pointer-events: none;
-    }
-    @keyframes smGoldSweep {
-      0%, 72% { left: -120%; }
-      100% { left: 160%; }
-    }
-
-    /* Freie Termine & Trimly Check */
-    .slots-card {
-      background: linear-gradient(160deg, #10141e 0%, #090b10 100%);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 22px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6);
-    }
-    .slots-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .slot-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 13px;
-      border-radius: 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #f5f7fa;
-      background: rgba(218, 182, 92, 0.12);
-      border: 1px solid rgba(218, 182, 92, 0.35);
-    }
-    .slot-pill-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: #34d399;
-      box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
-    }
-    .slots-empty {
-      font-size: 0.82rem;
-      color: #9aa4b2;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px dashed rgba(255, 255, 255, 0.1);
-    }
-    .trimly-cta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 4px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-    }
-    .trimly-cta-hint {
-      font-size: 0.76rem;
-      color: #9aa4b2;
-    }
-    .trimly-book-btn {
-      text-decoration: none;
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: #07080b;
-      background: linear-gradient(135deg, #f0d486, #dab65c);
-      padding: 9px 15px;
-      border-radius: 12px;
-      white-space: nowrap;
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
-    .trimly-book-btn:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-    }
-
-    /* Cut Bewertung Box + Öffentlicher Feed */
-    .rating-card {
-      background: linear-gradient(160deg, #10141e 0%, #090b10 100%);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 22px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6);
-    }
-    .rating-stars-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .star-btn {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      width: 48px;
-      height: 48px;
-      font-size: 1.4rem;
-      color: #5c6573;
-      cursor: pointer;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-    .star-btn:hover {
-      transform: translateY(-2px) scale(1.06);
-      border-color: rgba(218, 182, 92, 0.45);
-    }
-    .star-btn.active {
-      color: #f0d486;
-      background: rgba(218, 182, 92, 0.16);
-      border-color: rgba(218, 182, 92, 0.65);
-      box-shadow: 0 8px 20px rgba(218, 182, 92, 0.2);
-    }
-    .rating-tags-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .rating-tag-btn {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      color: #cbd5e1;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .rating-tag-btn.selected {
-      background: rgba(218, 182, 92, 0.18);
-      border-color: rgba(218, 182, 92, 0.6);
-      color: #f0d486;
-    }
-    .rating-inputs-col {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .rating-input {
-      width: 100%;
-      box-sizing: border-box;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
-      padding: 11px 13px;
-      color: #f5f7fa;
-      font-family: inherit;
-      font-size: 0.85rem;
-      outline: none;
-    }
-    .rating-input:focus {
-      border-color: rgba(218, 182, 92, 0.55);
-    }
-    .rating-status-msg {
-      font-size: 0.8rem;
-      color: #9aa4b2;
-      text-align: center;
-      min-height: 16px;
-    }
-
-    /* Öffentliche Bewertungs-Liste */
-    .reviews-summary-pill {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #f0d486;
-      background: rgba(218, 182, 92, 0.12);
-      border: 1px solid rgba(218, 182, 92, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .public-reviews-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 4px;
-    }
-    .review-item-card {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .review-item-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .review-author {
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: #f5f7fa;
-    }
-    .review-stars {
-      font-size: 0.82rem;
-      color: #f0d486;
-      letter-spacing: 1px;
-    }
-    .review-tags-mini {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-    .review-tag-chip {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #dab65c;
-      background: rgba(218, 182, 92, 0.1);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .review-comment-text {
-      font-size: 0.8rem;
-      color: #cbd5e1;
-      line-height: 1.4;
-      margin: 0;
-    }
-
-    /* Admin Unterbereiche */
-    .admin-sub-block {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.09);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .admin-sub-title {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: #f0d486;
-      margin: 0;
-    }
-    .admin-slot-form {
-      display: flex;
-      gap: 8px;
-    }
-    .admin-slot-form input {
-      flex: 1;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      padding: 9px 12px;
-      color: #f5f7fa;
-      font-family: inherit;
-      font-size: 0.82rem;
-    }
-    .admin-mini-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.8rem;
-      color: #e2e8f0;
-    }
-    .admin-del-btn {
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      color: #fca5a5;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    /* TikTok Video Portfolio (3 echte Clips) */
-    .tiktok-showcase {
-      background: linear-gradient(160deg, #10141e 0%, #090b10 100%);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 22px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6);
-    }
-    .tiktok-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .tiktok-handle-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .tiktok-avatar-ring {
-      width: 42px;
-      height: 42px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.85rem;
-      color: #07080b;
-      background: linear-gradient(135deg, #f0d486, #dab65c);
-      box-shadow: 0 0 0 2px rgba(218, 182, 92, 0.25);
-    }
-    .tiktok-handle-title {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: #f5f7fa;
-      line-height: 1.15;
-    }
-    .tiktok-handle-sub {
-      font-size: 0.74rem;
-      color: #9aa4b2;
-    }
-    .tiktok-open-link {
-      text-decoration: none;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #f0d486;
-      background: rgba(218, 182, 92, 0.12);
-      border: 1px solid rgba(218, 182, 92, 0.35);
-      padding: 7px 12px;
-      border-radius: 999px;
-      transition: transform 0.2s ease, background 0.2s ease;
-      white-space: nowrap;
-    }
-    .tiktok-open-link:hover {
-      background: rgba(218, 182, 92, 0.2);
-      transform: translateY(-1px);
-    }
-    .tiktok-videos-track {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding-bottom: 4px;
-      -webkit-overflow-scrolling: touch;
-    }
-    .tiktok-videos-track::-webkit-scrollbar {
-      height: 5px;
-    }
-    .tiktok-videos-track::-webkit-scrollbar-thumb {
-      background: rgba(218, 182, 92, 0.35);
-      border-radius: 999px;
-    }
-    .tiktok-video-card {
-      flex: 0 0 230px;
-      scroll-snap-align: start;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #07080b;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.25s ease, transform 0.25s ease;
-    }
-    .tiktok-video-card:hover {
-      border-color: rgba(218, 182, 92, 0.5);
-      transform: translateY(-2px);
-    }
-    .tiktok-video-frame {
-      width: 100%;
-      height: 390px;
-      border: 0;
-      display: block;
-      background: #07080b;
-    }
-    .tiktok-video-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 11px;
-      background: rgba(255, 255, 255, 0.03);
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #dab65c;
-      text-decoration: none;
-    }
-
-    /* Stempel-Pop & Tactile Button */
-    .stamp-slot.filled,
-    .stamp-slot.free-slot.unlocked {
-      animation: smStampPop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    @keyframes smStampPop {
-      0% { transform: scale(0.82); }
-      65% { transform: scale(1.06); }
-      100% { transform: scale(1); }
-    }
-    .btn:active,
-    .promo-code-box:active,
-    .code-badge:active,
-    .star-btn:active,
-    .rating-tag-btn:active {
-      transform: scale(0.97);
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Splash Intro Animation -->
-  <div id="splashScreen" class="splash-screen" aria-hidden="true">
-    <div class="splash-logo-wrap">
-      <span class="splash-tag">✂️ STUDIO</span>
-      <div class="splash-logo">Sm<span>.</span>Cutz</div>
-      <div class="splash-line"></div>
-    </div>
-  </div>
-
-  <!-- Toast Benachrichtigung -->
-  <div id="toast" class="toast hidden"></div>
-
-  <!-- Header -->
-  <header class="header">
-    <div class="header-inner">
-      <div class="brand">
-        <span class="brand-badge">✂️ STUDIO</span>
-        <h1>Sm<span>.</span>Cutz</h1>
-      </div>
-      <div class="header-actions">
-        <a href="https://www.tiktok.com/@sm.cutzz45" target="_blank" rel="noopener" class="tiktok-pill">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-          @sm.cutzz45
-        </a>
-        <button id="adminToggleBtn" class="admin-icon-btn" title="Admin Bereich" aria-label="Admin Bereich">🔒</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-
-    <!-- Hero Banner -->
-    <section class="hero-card">
-      <div class="hero-glow"></div>
-      <div class="hero-top-tag">🔥 8 Cuts sammeln = 1 Cut Gratis</div>
-      <h2>Clean Fades. Sharp Lines.</h2>
-      <p>Scanne vor Ort den NFC-Tag oder QR-Code, sammle bei jedem Besuch deinen Stempel und hol dir deinen Gratis-Schnitt.</p>
-      <div class="hero-stats">
-        <div class="stat-pill">⚡ Schnelle Termine</div>
-        <div class="stat-pill">📲 Digitale Stempelkarte</div>
-      </div>
-    </section>
-
-    <!-- Freie Termine & Trimly Check -->
-    <section class="section">
-      <div class="section-header">
-        <h3>📅 Freie Termine</h3>
-        <span class="section-sub">Vorab prüfen</span>
-      </div>
-      <div class="slots-card">
-        <p class="form-hint" style="margin: 0;">Check hier kurz, wann noch Plätze frei sind, bevor du Trimly öffnest:</p>
-        <div class="slots-list" id="publicSlotsList"></div>
-        <div class="trimly-cta-row">
-          <span class="trimly-cta-hint">Trimly Code: <strong style="color:#f0d486;">V7I-AT0</strong></span>
-          <a href="https://trimly.de" target="_blank" rel="noopener" class="trimly-book-btn">Auf Trimly buchen ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Preise -->
-    <section class="section">
-      <div class="section-header">
-        <h3>💈 Preise & Services</h3>
-        <span class="section-sub">Faire Studio-Preise</span>
-      </div>
-      <div class="price-grid">
-        <div class="price-card price-blue">
-          <div class="price-icon">✂️</div>
-          <div class="price-info">
-            <span class="price-title">Standard Cut</span>
-            <span class="price-desc">Fade, Konturen & Styling</span>
-          </div>
-          <div class="price-tag">10 €</div>
-        </div>
-
-        <div class="price-card price-gold">
-          <div class="popular-ribbon">TOP</div>
-          <div class="price-icon">🚿</div>
-          <div class="price-info">
-            <span class="price-title">Cut & Wash</span>
-            <span class="price-desc">Schnitt, Haarwäsche & Finish</span>
-          </div>
-          <div class="price-tag">13 €</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Treuekarte Sektion -->
-    <section class="section" id="loyaltySection">
-      <div class="section-header">
-        <h3>🎟️ Deine Treuekarte</h3>
-        <span class="section-sub">8 + 1 Gratis</span>
-      </div>
-
-      <!-- Login / Registrierung -->
-      <div id="authBox" class="card auth-card">
-        <div class="auth-tabs">
-          <button type="button" class="tab-btn active" id="tabRegister">Neu hier</button>
-          <button type="button" class="tab-btn" id="tabLogin">Schon Kunde</button>
-        </div>
-
-        <!-- Registrieren -->
-        <form id="registerForm" class="auth-form">
-          <p class="form-hint">Erstelle in 5 Sekunden deine digitale Stempelkarte:</p>
-          <input type="text" id="regName" placeholder="Dein Vorname (z. B. Lukas)" required maxlength="30">
-          <button type="submit" class="btn btn-primary">Karte erstellen & Code holen 🚀</button>
-        </form>
-
-        <!-- Einloggen -->
-        <form id="loginForm" class="auth-form hidden">
-          <p class="form-hint">Gib deinen persönlichen 6-stelligen Kunden-Code ein:</p>
-          <input type="text" id="loginCode" placeholder="z. B. SM-4829" required maxlength="10" style="text-transform: uppercase;">
-          <button type="submit" class="btn btn-primary">Karte öffnen 🔓</button>
-        </form>
-      </div>
-
-      <!-- Eingeloggte Kundenkarte -->
-      <div id="customerCardBox" class="loyalty-card hidden">
-        <div class="loyalty-card-top">
-          <div>
-            <span class="loyalty-label">VIP MEMBER</span>
-            <h4 id="customerNameDisplay">Kunde</h4>
-          </div>
-          <div class="code-badge" id="copyCustomerCodeBtn" title="Code kopieren">
-            <span id="customerCodeDisplay">SM-0000</span>
-            <small>📋</small>
-          </div>
-        </div>
-
-        <!-- Gratis-Schnitt Banner -->
-        <div id="freeCutBanner" class="free-cut-banner hidden">
-          🎉 <strong>GLÜCKWUNSCH!</strong> Du hast <span id="freeCutCount">1</span> Gratis-Cut frei! Zeig das beim nächsten Besuch vor.
-        </div>
-
-        <!-- Fortschritt -->
-        <div class="progress-row">
-          <span>Fortschritt zum Gratis-Cut</span>
-          <strong id="stampProgressText">0 / 8 Cuts</strong>
-        </div>
-
-        <!-- 8 Stempel + 1 Gratis -->
-        <div class="stamps-grid" id="stampsGrid"></div>
-
-        <div class="loyalty-card-footer">
-          <span class="cooldown-hint">💡 Scanne den NFC-Tag nach deinem Cut für den nächsten Stempel.</span>
-          <button type="button" id="logoutCustomerBtn" class="btn-link">Abmelden</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Cut Bewertung + Öffentliche Bewertungen -->
-    <section class="section">
-      <div class="section-header">
-        <h3>⭐ Cut Bewertungen</h3>
-        <span class="reviews-summary-pill" id="reviewsAverageBadge">5.0 ★</span>
-      </div>
-      <div class="rating-card" id="cutRatingCard">
-        <p class="form-hint" style="margin: 0;">Wie clean war dein Cut? Deine Bewertung hilft neuen Kunden:</p>
-        <div class="rating-stars-row" role="group" aria-label="Bewertung mit Sternen">
-          <button type="button" class="star-btn" data-rating="1" aria-label="1 Stern">★</button>
-          <button type="button" class="star-btn" data-rating="2" aria-label="2 Sterne">★</button>
-          <button type="button" class="star-btn" data-rating="3" aria-label="3 Sterne">★</button>
-          <button type="button" class="star-btn" data-rating="4" aria-label="4 Sterne">★</button>
-          <button type="button" class="star-btn" data-rating="5" aria-label="5 Sterne">★</button>
-        </div>
-
-        <div class="rating-tags-grid" id="ratingTagsGrid">
-          <button type="button" class="rating-tag-btn" data-tag="Clean Fade">✨ Clean Fade</button>
-          <button type="button" class="rating-tag-btn" data-tag="Sharp Lines">📐 Sharp Lines</button>
-          <button type="button" class="rating-tag-btn" data-tag="Pünktlich">⚡ Pünktlich</button>
-          <button type="button" class="rating-tag-btn" data-tag="Top Vibe">🔥 Top Vibe</button>
-        </div>
-
-        <div class="rating-inputs-col">
-          <input type="text" id="ratingAuthorInput" class="rating-input" placeholder="Dein Vorname (z. B. Lukas)" maxlength="25">
-          <input type="text" id="ratingCommentInput" class="rating-input" placeholder="Kurzer Kommentar (optional, z. B. Bester Fade!)" maxlength="120">
-        </div>
-
-        <button type="button" class="btn btn-primary" id="submitRatingBtn">Bewertung veröffentlichen</button>
-        <div class="rating-status-msg" id="ratingStatusMsg"></div>
-
-        <!-- Öffentliche Bewertungsliste für neue Kunden -->
-        <div class="public-reviews-list" id="publicReviewsList"></div>
-      </div>
-    </section>
-
-    <!-- TikTok Portfolio mit deinen 3 echten Videos -->
-    <section class="section">
-      <div class="section-header">
-        <h3>🎬 TikTok Portfolio</h3>
-        <span class="section-sub">Wischen für mehr →</span>
-      </div>
-      <div class="tiktok-showcase">
-        <div class="tiktok-top-row">
-          <div class="tiktok-handle-box">
-            <div class="tiktok-avatar-ring">SM</div>
-            <div>
-              <div class="tiktok-handle-title">@sm.cutzz45</div>
-              <div class="tiktok-handle-sub">Echte Cuts & Fades direkt ansehen</div>
-            </div>
-          </div>
-          <a href="https://www.tiktok.com/@sm.cutzz45" target="_blank" rel="noopener" class="tiktok-open-link">
-            Profil öffnen ↗
-          </a>
-        </div>
-
-        <div class="tiktok-videos-track">
-          <!-- Clip 1 -->
-          <div class="tiktok-video-card">
-            <iframe
-              class="tiktok-video-frame"
-              src="https://www.tiktok.com/player/v1/7718124864002854177?music_info=0&description=0&rel=0"
-              title="Sm.Cutz TikTok Clip 1"
-              loading="lazy"
-              allow="fullscreen"
-              allowfullscreen>
-            </iframe>
-            <a href="https://www.tiktok.com/@sm.cutzz45/video/7718124864002854177" target="_blank" rel="noopener" class="tiktok-video-footer">
-              <span>Clip 01 • @sm.cutzz45</span>
-              <span>Auf TikTok ↗</span>
-            </a>
-          </div>
-
-          <!-- Clip 2 -->
-          <div class="tiktok-video-card">
-            <iframe
-              class="tiktok-video-frame"
-              src="https://www.tiktok.com/player/v1/7718045977017437473?music_info=0&description=0&rel=0"
-              title="Sm.Cutz TikTok Clip 2"
-              loading="lazy"
-              allow="fullscreen"
-              allowfullscreen>
-            </iframe>
-            <a href="https://www.tiktok.com/@sm.cutzz45/video/7718045977017437473" target="_blank" rel="noopener" class="tiktok-video-footer">
-              <span>Clip 02 • @sm.cutzz45</span>
-              <span>Auf TikTok ↗</span>
-            </a>
-          </div>
-
-          <!-- Clip 3 -->
-          <div class="tiktok-video-card">
-            <iframe
-              class="tiktok-video-frame"
-              src="https://www.tiktok.com/player/v1/7717691054752861479?music_info=0&description=0&rel=0"
-              title="Sm.Cutz TikTok Clip 3"
-              loading="lazy"
-              allow="fullscreen"
-              allowfullscreen>
-            </iframe>
-            <a href="https://www.tiktok.com/@sm.cutzz45/video/7717691054752861479" target="_blank" rel="noopener" class="tiktok-video-footer">
-              <span>Clip 03 • @sm.cutzz45</span>
-              <span>Auf TikTok ↗</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Trimly Empfehlungscode -->
-    <section class="section">
-      <div class="promo-card">
-        <div class="promo-badge">🎁 BONUS CODE</div>
-        <div class="promo-content">
-          <h4>Trimly Empfehlungscode</h4>
-          <p>Nutze meinen Code in der Trimly App für deinen Vorteil:</p>
-        </div>
-        <button type="button" class="promo-code-box" id="copyTrimlyBtn" data-code="V7I-AT0">
-          <span>V7I-AT0</span>
-          <span class="copy-pill">Kopieren</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- Admin Login Modal / Bereich -->
-    <section id="adminLoginSection" class="section hidden">
-      <div class="card admin-box">
-        <div class="section-header">
-          <h3>🔐 Admin Login</h3>
-          <button type="button" id="closeAdminLoginBtn" class="btn-link">Schließen</button>
-        </div>
-        <form id="adminLoginForm" class="auth-form">
-          <input type="password" id="adminPasswordInput" placeholder="Admin Passwort eingeben" required>
-          <button type="submit" class="btn btn-dark">Einloggen</button>
-        </form>
-      </div>
-    </section>
-
-    <!-- Admin Dashboard -->
-    <section id="adminDashboardSection" class="section hidden">
-      <div class="card admin-box">
-        <div class="section-header">
-          <h3>👑 Sm.Cutz Admin</h3>
-          <button type="button" id="adminLogoutBtn" class="btn-link">Logout</button>
-        </div>
-
-        <div class="admin-stats-bar">
-          <div class="admin-stat">
-            <strong id="totalCustomersStat">0</strong>
-            <span>Kunden</span>
-          </div>
-          <div class="admin-stat">
-            <strong id="totalCutsStat">0</strong>
-            <span>Cuts gesamt</span>
-          </div>
-        </div>
-
-        <input type="text" id="adminSearchInput" class="admin-search" placeholder="🔍 Kunde nach Name oder Code suchen...">
-        <div id="adminCustomersList" class="admin-list"></div>
-
-        <!-- Admin: Freie Termine verwalten -->
-        <div class="admin-sub-block">
-          <h4 class="admin-sub-title">📅 Freie Termine verwalten</h4>
-          <div class="admin-slot-form">
-            <input type="text" id="adminNewSlotInput" placeholder="z. B. Sa, 13.12. – 15:00 & 17:30">
-            <button type="button" class="btn btn-primary" id="adminAddSlotBtn" style="width:auto;padding:9px 14px;">+ Hinzufügen</button>
-          </div>
-          <div id="adminSlotsList" style="display:flex;flex-direction:column;gap:6px;"></div>
-        </div>
-
-        <!-- Admin: Bewertungen moderieren & löschen -->
-        <div class="admin-sub-block">
-          <h4 class="admin-sub-title">⭐ Bewertungen verwalten</h4>
-          <div id="adminReviewsList" style="display:flex;flex-direction:column;gap:6px;"></div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="footer">
-    <p>© 2026 <strong>Sm.Cutz</strong> • Fresh Fades Only</p>
-  </footer>
-
-  <script src="app.js"></script>
-  <script>
+<script>
     (function () {
-      const splash = document.getElementById('splashScreen');
-      if (!splash) return;
+      const SUPABASE_URL = 'https://nbspgrjgxcrelhuqyytf.supabase.co';
+      const SUPABASE_ANON_KEY = 'sb_publishable_xWsMql6hP-6qaER78SEU2w_9HcFVR1C';
 
-      setTimeout(() => {
-        splash.classList.add('splash-zoom-out');
-      }, 1100);
-
-      setTimeout(() => {
-        splash.remove();
-      }, 1750);
-    })();
-  </script>
-  <script>
-    (function () {
-      const targets = document.querySelectorAll(
-        '.hero-card, .section-header, .price-card, .slots-card, .auth-card, .loyalty-card, .rating-card, .tiktok-showcase, .promo-card, .footer'
-      );
-
-      targets.forEach((el) => el.classList.add('reveal-item'));
-
-      function checkReveal() {
-        const triggerBottom = window.innerHeight * 0.92;
-        targets.forEach((el) => {
-          if (el.classList.contains('is-visible')) return;
-          const top = el.getBoundingClientRect().top;
-          if (top < triggerBottom) {
-            el.classList.add('is-visible');
-          }
-        });
-      }
-
-      window.addEventListener('scroll', checkReveal, { passive: true });
-      window.addEventListener('resize', checkReveal, { passive: true });
-
-      setTimeout(checkReveal, 1300);
-    })();
-  </script>
-  <script>
-    (function () {
-      const sb = window.supabaseClient || window._supabase || window.client || null;
+      const sb =
+        window.supabaseClient ||
+        (typeof supabaseClient !== 'undefined' ? supabaseClient : null) ||
+        (window.supabase && window.supabase.createClient
+          ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+          : null);
 
       const STORAGE_REVIEWS = 'smcutz_public_reviews_v1';
       const STORAGE_SLOTS = 'smcutz_open_slots_v1';
-
-      const defaultReviews = [
-        {
-          id: 'seed-1',
-          customer_name: 'Lukas',
-          rating: 5,
-          tags: ['Clean Fade', 'Sharp Lines'],
-          comment: 'Übergang sitzt brutal sauber, komme safe wieder!'
-        },
-        {
-          id: 'seed-2',
-          customer_name: 'Amir',
-          rating: 5,
-          tags: ['Pünktlich', 'Top Vibe'],
-          comment: 'Kein langes Warten und Konturen auf den Punkt.'
-        }
-      ];
-
-      const defaultSlots = [
-        { id: 'slot-1', slot_label: 'Fr – 16:30 & 18:00 frei' },
-        { id: 'slot-2', slot_label: 'Sa – 13:00 & 15:30 frei' }
-      ];
 
       let reviews = [];
       let slots = [];
@@ -938,47 +27,45 @@
       }
 
       async function loadData() {
-        let loadedFromDb = false;
+        let loadedReviewsFromDb = false;
         if (sb && typeof sb.from === 'function') {
-          try {
-            const { data, error } = await sb
-              .from('reviews')
-              .select('*')
-              .order('created_at', { ascending: false });
-            if (!error && Array.isArray(data)) {
-              reviews = data;
-              loadedFromDb = true;
-            }
-          } catch (e) {}
+          const { data, error } = await sb
+            .from('reviews')
+            .select('*')
+            .order('created_at', { ascending: false });
+          if (!error && Array.isArray(data)) {
+            reviews = data;
+            loadedReviewsFromDb = true;
+          } else if (error) {
+            console.warn('Supabase reviews select:', error.message);
+          }
         }
-        if (!loadedFromDb) {
+        if (!loadedReviewsFromDb) {
           try {
-            const raw = localStorage.getItem(STORAGE_REVIEWS);
-            reviews = raw ? JSON.parse(raw) : defaultReviews.slice();
+            reviews = JSON.parse(localStorage.getItem(STORAGE_REVIEWS) || '[]');
           } catch (e) {
-            reviews = defaultReviews.slice();
+            reviews = [];
           }
         }
 
-        let slotsFromDb = false;
+        let loadedSlotsFromDb = false;
         if (sb && typeof sb.from === 'function') {
-          try {
-            const { data, error } = await sb
-              .from('slots')
-              .select('*')
-              .order('created_at', { ascending: true });
-            if (!error && Array.isArray(data)) {
-              slots = data;
-              slotsFromDb = true;
-            }
-          } catch (e) {}
+          const { data, error } = await sb
+            .from('slots')
+            .select('*')
+            .order('created_at', { ascending: true });
+          if (!error && Array.isArray(data)) {
+            slots = data;
+            loadedSlotsFromDb = true;
+          } else if (error) {
+            console.warn('Supabase slots select:', error.message);
+          }
         }
-        if (!slotsFromDb) {
+        if (!loadedSlotsFromDb) {
           try {
-            const raw = localStorage.getItem(STORAGE_SLOTS);
-            slots = raw ? JSON.parse(raw) : defaultSlots.slice();
+            slots = JSON.parse(localStorage.getItem(STORAGE_SLOTS) || '[]');
           } catch (e) {
-            slots = defaultSlots.slice();
+            slots = [];
           }
         }
 
@@ -1003,7 +90,7 @@
         const box = document.getElementById('publicSlotsList');
         if (!box) return;
         if (!slots.length) {
-          box.innerHTML = '<div class="slots-empty">Aktuell sind alle Tage ausgebucht – neue Termine folgen bald.</div>';
+          box.innerHTML = '<div class="slots-empty">Aktuell sind keine freien Termine eingetragen.</div>';
           return;
         }
         box.innerHTML = slots
@@ -1035,11 +122,17 @@
           btn.addEventListener('click', async () => {
             const id = btn.getAttribute('data-del-slot');
             if (sb && typeof sb.from === 'function') {
-              try { await sb.from('slots').delete().eq('id', id); } catch (e) {}
+              const { error } = await sb.from('slots').delete().eq('id', id);
+              if (error) {
+                console.error('Supabase slot delete:', error);
+                if (typeof showToast === 'function') showToast('Fehler beim Löschen in Supabase.', 'error');
+                return;
+              }
             }
             slots = slots.filter((item) => String(item.id) !== String(id));
             saveLocalFallback();
             renderAll();
+            if (typeof showToast === 'function') showToast('Termin gelöscht.', 'success');
           });
         });
       }
@@ -1110,11 +203,17 @@
           btn.addEventListener('click', async () => {
             const id = btn.getAttribute('data-del-review');
             if (sb && typeof sb.from === 'function') {
-              try { await sb.from('reviews').delete().eq('id', id); } catch (e) {}
+              const { error } = await sb.from('reviews').delete().eq('id', id);
+              if (error) {
+                console.error('Supabase review delete:', error);
+                if (typeof showToast === 'function') showToast('Fehler beim Löschen in Supabase.', 'error');
+                return;
+              }
             }
             reviews = reviews.filter((item) => String(item.id) !== String(id));
             saveLocalFallback();
             renderAll();
+            if (typeof showToast === 'function') showToast('Bewertung gelöscht.', 'success');
           });
         });
       }
@@ -1155,7 +254,7 @@
           const commentInput = document.getElementById('ratingCommentInput');
           const loggedName = document.getElementById('customerNameDisplay')?.textContent;
           const rawName = (authorInput?.value || '').trim();
-          const customerName = rawName || (loggedName && loggedName !== 'Kunde' ? loggedName : 'Kunde');
+          const customerName = rawName || (loggedName && loggedName !== 'Kunde' ? loggedName.replace(/^Hey,\s*/i, '') : 'Kunde');
           const comment = (commentInput?.value || '').trim();
 
           const newItem = {
@@ -1167,19 +266,22 @@
           };
 
           if (sb && typeof sb.from === 'function') {
-            try {
-              const { data, error } = await sb
-                .from('reviews')
-                .insert([{
-                  customer_name: newItem.customer_name,
-                  rating: newItem.rating,
-                  tags: newItem.tags,
-                  comment: newItem.comment
-                }])
-                .select()
-                .single();
-              if (!error && data) newItem.id = data.id;
-            } catch (e) {}
+            const { data, error } = await sb
+              .from('reviews')
+              .insert([{
+                customer_name: newItem.customer_name,
+                rating: newItem.rating,
+                tags: newItem.tags,
+                comment: newItem.comment
+              }])
+              .select()
+              .single();
+            if (error) {
+              console.error('Supabase review insert:', error);
+              if (statusMsg) statusMsg.textContent = 'Konnte nicht in Supabase speichern – prüfe SQL-Tabelle & Policies.';
+              return;
+            }
+            if (data) newItem.id = data.id;
           }
 
           reviews.unshift(newItem);
@@ -1187,7 +289,7 @@
           renderAll();
 
           if (commentInput) commentInput.value = '';
-          if (statusMsg) statusMsg.textContent = 'Danke! Deine Bewertung ist jetzt live ⭐';
+          if (statusMsg) statusMsg.textContent = 'Danke! Deine Bewertung ist jetzt für alle live ⭐';
         });
       }
 
@@ -1200,25 +302,27 @@
           const newSlot = { id: 'slot-' + Date.now(), slot_label: val };
 
           if (sb && typeof sb.from === 'function') {
-            try {
-              const { data, error } = await sb
-                .from('slots')
-                .insert([{ slot_label: val }])
-                .select()
-                .single();
-              if (!error && data) newSlot.id = data.id;
-            } catch (e) {}
+            const { data, error } = await sb
+              .from('slots')
+              .insert([{ slot_label: val }])
+              .select()
+              .single();
+            if (error) {
+              console.error('Supabase slot insert:', error);
+              if (typeof showToast === 'function') showToast('Konnte Termin nicht in Supabase speichern.', 'error');
+              return;
+            }
+            if (data) newSlot.id = data.id;
           }
 
           slots.push(newSlot);
           saveLocalFallback();
           newSlotInput.value = '';
           renderAll();
+          if (typeof showToast === 'function') showToast('Freier Termin gespeichert!', 'success');
         });
       }
 
       loadData();
     })();
   </script>
-</body>
-</html>
