@@ -3,7 +3,7 @@
 // ==========================================
 const SUPABASE_URL = 'https://nbspgrjgxcrelhuqyytf.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_xWsMql6hP-6qaER78SEU2w_9HcFVR1C';
-const ADMIN_PASSWORD = 'meinGeheimesAdminPasswort123'; // <-- Ändere dieses Passwort!
+const ADMIN_PASSWORD = 'Samir1905'; // <-- Ändere dieses Passwort!
 const SECRET_SCAN_TOKEN = 'smcutz_nfc_2026'; // Geheimwort für deinen NFC-Tag
 
 // Supabase initialisieren
